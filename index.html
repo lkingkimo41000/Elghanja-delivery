@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<title>تحميل تطبيق الغنجة - التوصيل</title>
+<meta name="claude:search" content="صفحة تحميل تطبيق الغنجة للتوصيل على أندرويد مع رمز QR يفتح رابط ملف APK. يمكن تعديل الرابط من الحقل أسفل الصفحة. تصميم داكن وذهبي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--fg:#1a1a1a;--gold:#b8860b;--card:#faf6ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--fg:#f3eedd;--gold:#e0b84c;--card:#1c1a14}}
+:root[data-theme="dark"]{--bg:#111;--fg:#f3eedd;--gold:#e0b84c;--card:#1c1a14}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Tahoma,Arial,sans-serif;text-align:center;padding:24px 16px}
+h1{color:var(--gold);font-size:1.5rem}.card{background:var(--card);border:2px solid var(--gold);border-radius:16px;max-width:360px;margin:20px auto;padding:20px}
+#qr{display:inline-block;background:#fff;padding:12px;border-radius:8px}
+a.btn{display:block;background:var(--gold);color:#000;font-weight:bold;text-decoration:none;padding:12px;border-radius:10px;margin-top:16px}
+input{width:100%;padding:8px;margin-top:8px;border:1px solid var(--gold);border-radius:6px;background:var(--bg);color:var(--fg);direction:ltr;font-size:.8rem}
+small{opacity:.8}
+</style></head><body>
+<h1>الغنجة - التوصيل</h1>
+<p>امسح الرمز بهاتفك لتحميل التطبيق</p>
+<div class="card"><div id="qr"></div>
+<a class="btn" id="dl" href="#">تحميل APK</a></div>
+<div class="card"><small>رابط التحميل (يمكن تعديله):</small><input id="u" type="url"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var DEF="https://github.com/lkingkimo41000/Elghanja-delivery/releases/latest/download/Elghanja-delivery.apk";
+var u=document.getElementById("u"),qr;u.value=DEF;
+function draw(){var v=u.value.trim()||DEF;document.getElementById("dl").href=v;var box=document.getElementById("qr");box.innerHTML="";
+try{qr=new QRCode(box,{text:v,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});}catch(e){box.textContent="تعذّر إنشاء الرمز";}}
+u.addEventListener("input",draw);draw();
+</script></body></html>
