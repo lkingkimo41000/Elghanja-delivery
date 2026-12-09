@@ -1,29 +1,409 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
-<title>تحميل تطبيق الغنجة - التوصيل</title>
-<meta name="claude:search" content="صفحة تحميل تطبيق الغنجة للتوصيل على أندرويد مع رمز QR يفتح رابط ملف APK. يمكن تعديل الرابط من الحقل أسفل الصفحة. تصميم داكن وذهبي.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>الغنجة - التوصيل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--fg:#1a1a1a;--gold:#b8860b;--card:#faf6ea}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--fg:#f3eedd;--gold:#e0b84c;--card:#1c1a14}}
-:root[data-theme="dark"]{--bg:#111;--fg:#f3eedd;--gold:#e0b84c;--card:#1c1a14}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Tahoma,Arial,sans-serif;text-align:center;padding:24px 16px}
-h1{color:var(--gold);font-size:1.5rem}.card{background:var(--card);border:2px solid var(--gold);border-radius:16px;max-width:360px;margin:20px auto;padding:20px}
-#qr{display:inline-block;background:#fff;padding:12px;border-radius:8px}
-a.btn{display:block;background:var(--gold);color:#000;font-weight:bold;text-decoration:none;padding:12px;border-radius:10px;margin-top:16px}
-input{width:100%;padding:8px;margin-top:8px;border:1px solid var(--gold);border-radius:6px;background:var(--bg);color:var(--fg);direction:ltr;font-size:.8rem}
-small{opacity:.8}
-</style></head><body>
-<h1>الغنجة - التوصيل</h1>
-<p>امسح الرمز بهاتفك لتحميل التطبيق</p>
-<div class="card"><div id="qr"></div>
-<a class="btn" id="dl" href="#">تحميل APK</a></div>
-<div class="card"><small>رابط التحميل (يمكن تعديله):</small><input id="u" type="url"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-var DEF="https://github.com/lkingkimo41000/Elghanja-delivery/releases/latest/download/Elghanja-delivery.apk";
-var u=document.getElementById("u"),qr;u.value=DEF;
-function draw(){var v=u.value.trim()||DEF;document.getElementById("dl").href=v;var box=document.getElementById("qr");box.innerHTML="";
-try{qr=new QRCode(box,{text:v,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});}catch(e){box.textContent="تعذّر إنشاء الرمز";}}
-u.addEventListener("input",draw);draw();
-</script></body></html>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+  :root { --bg: #F8FAFC; --primary: #1E293B; --accent: #F59E0B; --success: #10B981; --danger: #EF4444; --muted: #64748B; --border: #E2E8F0; }
+  
+  /* مساحة سفلية كبيرة لتفادي تغطية المحتوى */
+  body { background: var(--bg); padding-bottom: 190px; color: var(--primary); }
+  
+  .closed-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.95); z-index: 3000; display: none; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center; padding: 20px; }
+  .closed-overlay.show { display: flex; }
+  .closed-icon { font-size: 80px; margin-bottom: 20px; }
+  .closed-overlay h1 { font-size: 30px; font-weight: 900; color: var(--danger); margin-bottom: 10px; }
+
+  .login-screen { position: fixed; inset: 0; background: linear-gradient(135deg, #1E293B 0%, #334155 100%); z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; color: white; text-align: center; }
+  .login-screen.hide { display: none; }
+  .login-logo { font-size: 70px; margin-bottom: 15px; }
+  .login-screen h1 { font-size: 26px; font-weight: 900; margin-bottom: 10px; }
+  .login-form { background: white; padding: 25px; border-radius: 20px; width: 100%; max-width: 350px; text-align: right; }
+  .login-form label { color: var(--primary); font-size: 13px; font-weight: bold; margin-bottom: 5px; display: block; }
+  .login-form input { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 15px; font-size: 15px; outline: none; }
+  .btn-login { width: 100%; background: var(--accent); color: white; border: none; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 900; cursor: pointer; }
+
+  .header { background: linear-gradient(135deg, #1E293B 0%, #334155 100%); color: white; padding: 20px; border-radius: 0 0 25px 25px; display: flex; justify-content: space-between; align-items: center; }
+  .header h1 { font-size: 20px; font-weight: 900; }
+  .btn-logout { background: rgba(255,255,255,0.2); border: none; color: white; padding: 5px 10px; border-radius: 8px; font-size: 11px; cursor: pointer; }
+
+  .content { padding: 20px 15px; }
+  .section-title { font-size: 18px; font-weight: 800; margin-bottom: 15px; }
+  
+  .loyalty-banner { background: linear-gradient(135deg, #FEF3C7, #FDE68A); border-radius: 15px; padding: 15px; margin-bottom: 15px; border: 1px solid #F59E0B; display: flex; align-items: center; gap: 10px; }
+  .loyalty-banner .icon { font-size: 30px; }
+  .loyalty-banner .text { font-size: 13px; font-weight: bold; color: #92400E; line-height: 1.5; }
+
+  .delivery-info-card { background: white; padding: 15px; border-radius: 15px; border: 1px solid var(--border); margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+  .location-status { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: bold; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
+  .address-input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; outline: none; background: #F8FAFC; }
+  .address-label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: var(--primary); }
+
+  .bundles-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .bundle-card { background: #FFF7ED; border: 2px dashed #FED7AA; border-radius: 15px; padding: 15px; }
+  .bundle-card h3 { font-size: 16px; color: #C2410C; margin-bottom: 5px; }
+  .bundle-card p { font-size: 13px; color: #9A3412; margin-bottom: 10px; }
+  .bundle-footer { display: flex; justify-content: space-between; align-items: center; }
+  .bundle-price { font-size: 18px; font-weight: 900; color: #EA580C; }
+  .btn-add-bundle { background: #EA580C; color: white; padding: 8px 15px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; }
+
+  .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .product-card { background: white; border-radius: 15px; overflow: hidden; border: 1px solid var(--border); position: relative; }
+  .product-card.out { opacity: 0.6; background: #F1F5F9; }
+  .out-badge { position: absolute; top: 10px; left: 10px; background: var(--danger); color: white; padding: 3px 10px; border-radius: 8px; font-size: 11px; font-weight: bold; z-index: 2; }
+  .product-img { width: 100%; height: 120px; object-fit: cover; }
+  .product-img.placeholder { display: flex; align-items: center; justify-content: center; font-size: 40px; background: #FEF3C7; }
+  .product-body { padding: 10px; }
+  .product-name { font-size: 14px; font-weight: 800; margin-bottom: 5px; }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .product-price { font-size: 15px; font-weight: 900; }
+  
+  .qty-control { display: flex; align-items: center; background: #F1F5F9; border-radius: 8px; padding: 2px; gap: 5px; }
+  .qty-btn { width: 28px; height: 28px; border-radius: 6px; border: none; font-size: 16px; font-weight: 900; cursor: pointer; }
+  .qty-btn.add { background: var(--accent); color: white; }
+  .qty-btn.minus { background: white; color: var(--danger); }
+  .qty-num { min-width: 20px; text-align: center; font-size: 14px; font-weight: 900; }
+  .btn-weight { background: #8B5CF6; color: white; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; border: none; cursor: pointer; }
+
+  /* شريط السلة فوق شريط التنقل */
+  .cart-bar { position: fixed; bottom: 110px; left: 0; right: 0; background: white; border-top: 1px solid var(--border); padding: 15px; display: none; z-index: 90; box-shadow: 0 -4px 10px rgba(0,0,0,0.05); }
+  .cart-bar.show { display: block; }
+  .cart-details { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: bold; }
+  .delivery-fee { color: var(--danger); }
+  .btn-checkout { width: 100%; background: var(--success); color: white; border: none; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 900; cursor: pointer; }
+
+  /* شريط التنقل فوق شريط التيك توك */
+  .bottom-nav { position: fixed; bottom: 55px; left: 0; right: 0; background: white; border-top: 1px solid var(--border); display: flex; z-index: 100; height: 55px; }
+  .nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border: none; background: none; color: var(--muted); font-weight: bold; font-size: 11px; gap: 2px; }
+  .nav-btn.active { color: var(--accent); }
+  .nav-btn span:first-child { font-size: 20px; }
+  
+  /* شريط التيك توك في الأسفل تماماً */
+  .social-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1E293B; padding: 10px; text-align: center; z-index: 105; height: 55px; display: flex; align-items: center; justify-content: center; }
+  .btn-tiktok { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #000; color: white; padding: 8px 20px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px; border: 1px solid #333; }
+
+  .archive-list { padding-bottom: 100px; }
+  .archive-card { background: white; border-radius: 15px; padding: 15px; margin-bottom: 15px; border: 1px solid var(--border); }
+  .archive-header { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px; }
+  .status-badge { padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+  .status-new { background: #FEF3C7; color: #D97706; }
+  .status-way { background: #DBEAFE; color: #2563EB; }
+  .status-done { background: #D1FAE5; color: #059669; }
+  
+  .btn-confirm-receive { width: 100%; padding: 12px; background: var(--success); color: white; border: none; border-radius: 10px; font-weight: bold; font-size: 15px; margin-top: 10px; cursor: pointer; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+  .btn-rate { width: 100%; padding: 10px; background: #FFF7ED; color: #EA580C; border: 1px solid #FED7AA; border-radius: 10px; font-weight: bold; margin-top: 10px; cursor: pointer; }
+
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal.show { display: flex; }
+  .modal-box { background: white; padding: 30px 20px; border-radius: 20px; text-align: center; width: 100%; max-width: 340px; }
+  .modal-icon { width: 70px; height: 70px; background: var(--success); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; margin: 0 auto 15px; }
+  .stars { display: flex; justify-content: center; gap: 10px; font-size: 35px; cursor: pointer; margin: 15px 0; }
+  .star { color: #E2E8F0; transition: 0.2s; }
+  .star.active { color: var(--accent); }
+  .comment-box { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; outline: none; resize: none; margin-bottom: 15px; }
+  .btn-submit-rate { width: 100%; padding: 14px; background: var(--accent); color: white; border: none; border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer; }
+  .weight-input { width: 100%; padding: 12px; border: 2px solid var(--accent); border-radius: 10px; font-size: 18px; font-weight: bold; text-align: center; outline: none; margin: 15px 0; }
+</style>
+</head>
+<body>
+
+<div class="closed-overlay" id="closedScreen">
+  <div class="closed-icon">🚫</div>
+  <h1>المحل مغلق حالياً</h1>
+  <p>يرجى العودة لاحقاً.</p>
+</div>
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-logo">🍵</div>
+  <h1>الغنجة للتوصيل</h1>
+  <div class="login-form">
+    <label>الاسم واللقب</label>
+    <input type="text" id="loginName" placeholder="مثال: محمد أحمد">
+    <label>رقم الهاتف</label>
+    <input type="tel" id="loginPhone" placeholder="05XX XX XX XX">
+    <button class="btn-login" onclick="registerUser()">دخول / تسجيل</button>
+  </div>
+</div>
+
+<div id="appContent" style="display: none;">
+  <div class="header">
+    <h1>🍵 الغنجة</h1>
+    <div>
+      <div id="userNameDisplay" style="font-weight: bold; font-size: 14px;"></div>
+      <button class="btn-logout" onclick="logout()">تسجيل خروج</button>
+    </div>
+  </div>
+
+  <main class="content" id="page-menu">
+    <div class="loyalty-banner" id="loyaltyBanner" style="display:none;">
+      <div class="icon">🎁</div>
+      <div class="text" id="loyaltyText"></div>
+    </div>
+
+    <div class="delivery-info-card">
+      <div class="location-status" id="locBox"><span id="locText" class="loc-success">⏳ جاري تحديد موقعك...</span></div>
+      <label class="address-label">📍 مكان التوصيل:</label>
+      <input type="text" class="address-input" id="deliveryAddress" placeholder="مثال: حي 5 جويلية...">
+    </div>
+    
+    <div id="bundlesContainer" style="display:none; margin-bottom: 20px;">
+      <div class="section-title">🔥 عروض وباقات خاصة</div>
+      <div class="bundles-grid" id="bundlesList"></div>
+    </div>
+
+    <div class="section-title">📖 القائمة</div>
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <main class="content" id="page-archive" style="display: none;">
+    <div class="section-title">📦 طلباتي</div>
+    <div class="archive-list" id="archiveList"></div>
+  </main>
+
+  <div class="cart-bar" id="cartBar">
+    <div class="cart-details">
+      <span>الطلب: <span id="orderTotal">0</span> دج</span>
+      <span class="delivery-fee">+ التوصيل: 200 دج</span>
+    </div>
+    <button class="btn-checkout" onclick="sendOrder()">🛒 تأكيد الطلب (<span id="grandTotal">0</span> دج)</button>
+  </div>
+
+  <div class="bottom-nav" id="bottomNav">
+    <button class="nav-btn active" id="nav-menu" onclick="switchTab('menu')"><span>🍵</span><span>القائمة</span></button>
+    <button class="nav-btn" id="nav-archive" onclick="switchTab('archive')"><span>📦</span><span>طلباتي</span></button>
+  </div>
+  
+  <div class="social-bar" id="socialBar" style="display: none;">
+    <a href="#" id="tiktokLink" target="_blank" class="btn-tiktok">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+      تابعنا على تيك توك
+    </a>
+  </div>
+</div>
+
+<div class="modal" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">✓</div>
+    <h2 style="font-size: 22px; margin-bottom: 10px;">تم إرسال طلبك!</h2>
+    <p style="font-size: 14px; color: var(--muted);">يرجى متابعة حالة الطلب من صفحة "طلباتي".</p>
+    <button style="width: 100%; margin-top: 20px; padding: 12px; background: var(--accent); color: white; border: none; border-radius: 10px; font-weight: bold;" onclick="closeSuccessAndReload()">حسناً</button>
+  </div>
+</div>
+
+<div class="modal" id="ratingModal">
+  <div class="modal-box">
+    <h2 style="font-size: 20px; margin-bottom: 5px;">تقييم الخدمة</h2>
+    <div class="stars" id="starContainer">
+      <span class="star" onclick="setRating(1)">★</span><span class="star" onclick="setRating(2)">★</span><span class="star" onclick="setRating(3)">★</span><span class="star" onclick="setRating(4)">★</span><span class="star" onclick="setRating(5)">★</span>
+    </div>
+    <textarea class="comment-box" id="ratingComment" rows="3" placeholder="اكتب ملاحظتك..."></textarea>
+    <button class="btn-submit-rate" onclick="submitRating()">إرسال التقييم</button>
+    <button style="width: 100%; margin-top: 10px; background: none; border: none; color: var(--muted); cursor: pointer;" onclick="closeRatingModal()">إلغاء</button>
+  </div>
+</div>
+
+<div class="modal" id="weightModal">
+  <div class="modal-box">
+    <h2 style="font-size: 18px; margin-bottom: 5px;" id="weightProductName">اسم المنتج</h2>
+    <p style="font-size: 13px; color: var(--muted);">اكتب المبلغ (بالدينار)</p>
+    <input type="number" class="weight-input" id="weightAmount" placeholder="مثال: 250" min="1">
+    <button class="btn-submit-rate" style="background: var(--success);" onclick="confirmWeight()">إضافة إلى السلة</button>
+    <button style="width: 100%; margin-top: 10px; background: none; border: none; color: var(--muted); cursor: pointer;" onclick="closeWeightModal()">إلغاء</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp, query, where, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBY_66-0ln5O6fJAahr4qXDBvudBgCpSqY",
+  authDomain: "elghanja-b83cd.firebaseapp.com",
+  projectId: "elghanja-b83cd",
+  storageBucket: "elghanja-b83cd.firebasestorage.app",
+  messagingSenderId: "56867707452",
+  appId: "1:56867707452:web:b1c5f284e48af9d4360139"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const DELIVERY_FEE = 200;
+let allProducts = [], cart = {}, userLocation = null, currentUser = null;
+let currentRatingOrderId = null, selectedRating = 0, currentWeightProduct = null;
+let loyaltySettings = { target: 0, gift: '' };
+
+onSnapshot(doc(db, "settings", "social"), (docSnap) => {
+  if (docSnap.exists() && docSnap.data().tiktok) {
+    document.getElementById('socialBar').style.display = 'flex';
+    document.getElementById('tiktokLink').href = docSnap.data().tiktok;
+  }
+});
+
+onSnapshot(doc(db, "settings", "store"), (docSnap) => {
+  if (docSnap.exists()) document.getElementById('closedScreen').classList.toggle('show', docSnap.data().isOpen === false);
+});
+
+onSnapshot(doc(db, "settings", "loyalty"), (docSnap) => {
+  if (docSnap.exists() && docSnap.data().target && docSnap.data().gift) {
+    loyaltySettings = docSnap.data();
+    document.getElementById('loyaltyBanner').style.display = 'flex';
+    document.getElementById('loyaltyText').innerHTML = `عرض خاص: عند شراء بقيمة <b>${loyaltySettings.target} دج</b>، تحصل على <b>${loyaltySettings.gift}</b> مجاناً!`;
+  }
+});
+
+onSnapshot(collection(db, "bundles"), (snap) => {
+  const container = document.getElementById('bundlesContainer'); const list = document.getElementById('bundlesList'); list.innerHTML = '';
+  if (snap.empty) { container.style.display = 'none'; return; }
+  container.style.display = 'block';
+  snap.forEach(doc => {
+    const b = doc.data(); const itemsStr = b.items ? b.items.map(i => i.name).join(' + ') : '';
+    list.innerHTML += `<div class="bundle-card"><h3>${b.name}</h3><p>${itemsStr}</p><div class="bundle-footer"><div class="bundle-price">${b.price} دج</div><button class="btn-add-bundle" onclick="addBundleToCart('${b.name}', ${b.price})">➕ أضف العرض</button></div></div>`;
+  });
+});
+
+window.addBundleToCart = (name, price) => {
+  const id = 'bundle_' + name;
+  if (!cart[id]) cart[id] = { qty: 0, totalPrice: 0, name: name };
+  cart[id].qty++; cart[id].totalPrice += price;
+  updateCartBar(); alert(`✅ تم إضافة الباقة للسلة`);
+};
+
+window.switchTab = (tab) => {
+  document.getElementById('page-menu').style.display = tab === 'menu' ? 'block' : 'none';
+  document.getElementById('page-archive').style.display = tab === 'archive' ? 'block' : 'none';
+  document.getElementById('nav-menu').classList.toggle('active', tab === 'menu');
+  document.getElementById('nav-archive').classList.toggle('active', tab === 'archive');
+  if (tab === 'menu') document.getElementById('cartBar').style.display = (Object.keys(cart).length > 0) ? 'block' : 'none';
+  else document.getElementById('cartBar').style.display = 'none';
+};
+
+function autoGetLocation() {
+  const locText = document.getElementById('locText');
+  if (!navigator.geolocation) { locText.textContent = "⚠️ لا يدعم GPS"; return; }
+  navigator.geolocation.getCurrentPosition(
+    (p) => { userLocation = { lat: p.coords.latitude, lng: p.coords.longitude }; locText.textContent = "✅ تم تحديد موقعك"; },
+    (e) => { locText.textContent = "⚠️ اكتب العنوان يدوياً"; locText.className = "loc-error"; },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+}
+
+window.registerUser = async () => {
+  const name = document.getElementById('loginName').value.trim(); const phone = document.getElementById('loginPhone').value.trim();
+  if (!name || !phone) return alert("أدخل الاسم والهاتف");
+  autoGetLocation();
+  await addDoc(collection(db, "customers"), { name, phone, registeredAt: serverTimestamp() });
+  localStorage.setItem('ghanja_user', JSON.stringify({ name, phone })); location.reload();
+};
+
+window.logout = () => { localStorage.removeItem('ghanja_user'); location.reload(); };
+function checkLogin() {
+  const u = localStorage.getItem('ghanja_user');
+  if (u) { currentUser = JSON.parse(u); document.getElementById('loginScreen').classList.add('hide'); document.getElementById('appContent').style.display = 'block'; document.getElementById('userNameDisplay').textContent = currentUser.name; autoGetLocation(); loadArchive(); }
+}
+checkLogin();
+
+onSnapshot(collection(db, "products"), (snap) => {
+  allProducts = []; snap.forEach(d => allProducts.push({ id: d.id, ...d.data() })); renderProducts();
+});
+
+window.renderProducts = () => {
+  const grid = document.getElementById('productsGrid');
+  if (allProducts.length === 0) return grid.innerHTML = 'لا توجد منتجات.';
+  grid.innerHTML = allProducts.map(p => {
+    const qty = cart[p.id] ? cart[p.id].qty : 0; const isOut = p.outOfStock === true; const isWeight = p.type === 'weight';
+    return `
+      <div class="product-card ${isOut ? 'out' : ''}">
+        ${isOut ? '<div class="out-badge">نفذت الكمية</div>' : ''}
+        ${p.image ? `<img class="product-img" src="${p.image}">` : `<div class="product-img placeholder">🍵</div>`}
+        <div class="product-body">
+          <div class="product-name">${p.name}</div>
+          <div class="product-footer">
+            <div class="product-price">${isWeight ? '⚖️ بالميزان' : `${p.price} دج`}</div>
+            ${isOut ? `<span style="color:var(--danger); font-size:12px; font-weight:bold;">غير متوفر</span>` : 
+              isWeight ? `<button class="btn-weight" onclick="openWeightModal('${p.id}')">الوزن</button>` : `
+            <div class="qty-control" id="qc-${p.id}">
+              ${qty > 0 ? `<button class="qty-btn minus" onclick="decQty('${p.id}')">−</button><span class="qty-num">${qty}</span><button class="qty-btn add" onclick="incQty('${p.id}')">+</button>` : `<button class="qty-btn add" onclick="incQty('${p.id}')">+</button>`}
+            </div>`}
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+};
+
+window.openWeightModal = (id) => {
+  currentWeightProduct = allProducts.find(p => p.id === id); if (!currentWeightProduct) return;
+  document.getElementById('weightProductName').textContent = currentWeightProduct.name; document.getElementById('weightAmount').value = ''; document.getElementById('weightModal').classList.add('show');
+};
+window.closeWeightModal = () => { document.getElementById('weightModal').classList.remove('show'); };
+window.confirmWeight = () => {
+  const amount = parseFloat(document.getElementById('weightAmount').value); if (!amount || amount <= 0) return alert("أدخل مبلغاً صحيحاً");
+  if (!cart[currentWeightProduct.id]) cart[currentWeightProduct.id] = { qty: 0, totalPrice: 0, isWeight: true };
+  cart[currentWeightProduct.id].qty += 1; cart[currentWeightProduct.id].totalPrice += amount;
+  closeWeightModal(); updateCartBar(); renderProducts();
+};
+
+window.incQty = (id) => { if (!cart[id]) cart[id] = { qty: 0, totalPrice: 0 }; cart[id].qty++; const p = allProducts.find(x => x.id === id); cart[id].totalPrice += p.price; updateUI(id); };
+window.decQty = (id) => { if (!cart[id]) return; const p = allProducts.find(x => x.id === id); cart[id].qty--; cart[id].totalPrice -= p.price; if (cart[id].qty <= 0) delete cart[id]; updateUI(id); };
+function updateUI(id) {
+  const ctrl = document.getElementById(`qc-${id}`); const qty = cart[id] ? cart[id].qty : 0;
+  if(ctrl) ctrl.innerHTML = qty > 0 ? `<button class="qty-btn minus" onclick="decQty('${id}')">−</button><span class="qty-num">${qty}</span><button class="qty-btn add" onclick="incQty('${id}')">+</button>` : `<button class="qty-btn add" onclick="incQty('${id}')">+</button>`;
+  updateCartBar();
+}
+function updateCartBar() {
+  const ids = Object.keys(cart); document.getElementById('cartBar').classList.toggle('show', ids.length > 0);
+  let total = 0; ids.forEach(id => total += cart[id].totalPrice);
+  document.getElementById('orderTotal').textContent = total; document.getElementById('grandTotal').textContent = total + DELIVERY_FEE;
+}
+
+window.sendOrder = async () => {
+  if (!currentUser) return; const address = document.getElementById('deliveryAddress').value.trim(); if (!address && !userLocation) return alert("❌ اكتب العنوان أو اسمح بالـ GPS.");
+  const ids = Object.keys(cart); const items = []; let orderTotal = 0; let loyaltyGift = "";
+  ids.forEach(id => { 
+    if (id.startsWith('bundle_')) { items.push({ name: cart[id].name, price: cart[id].totalPrice, qty: cart[id].qty, isBundle: true }); orderTotal += cart[id].totalPrice; }
+    else { const p = allProducts.find(x => x.id === id); if (p.type === 'weight') items.push({ name: p.name, price: cart[id].totalPrice, qty: 1, isWeight: true }); else items.push({ name: p.name, price: p.price, qty: cart[id].qty }); orderTotal += cart[id].totalPrice; }
+  });
+  if (loyaltySettings.target > 0 && orderTotal >= loyaltySettings.target) { loyaltyGift = loyaltySettings.gift; items.push({ name: `🎁 هدية: ${loyaltyGift}`, price: 0, qty: 1 }); }
+
+  await addDoc(collection(db, "delivery_orders"), {
+    customerName: currentUser.name, customerPhone: currentUser.phone, deliveryAddress: address || "غير محدد", location: userLocation,
+    items, orderTotal, deliveryFee: DELIVERY_FEE, total: orderTotal + DELIVERY_FEE, status: "new", hasGift: loyaltyGift !== "", giftDetails: loyaltyGift, createdAt: serverTimestamp()
+  });
+  if (loyaltyGift) alert(`🎉 مبروك! لقد حصلت على هدية: ${loyaltyGift}`); else document.getElementById('successModal').classList.add('show');
+  cart = {}; updateCartBar(); renderProducts();
+};
+
+window.closeSuccessAndReload = () => { document.getElementById('successModal').classList.remove('show'); switchTab('archive'); };
+
+function loadArchive() {
+  if (!currentUser) return;
+  const q = query(collection(db, "delivery_orders"), where("customerPhone", "==", currentUser.phone));
+  onSnapshot(q, (snapshot) => {
+    const list = document.getElementById('archiveList'); list.innerHTML = '';
+    if (snapshot.empty) return list.innerHTML = `<div style="text-align:center; padding:30px; color:var(--muted);">لا توجد طلبات.</div>`;
+    const orders = []; snapshot.forEach(doc => orders.push({ id: doc.id, ...doc.data() }));
+    orders.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+    orders.forEach(o => {
+      const date = o.createdAt ? o.createdAt.toDate().toLocaleDateString('ar-DZ') : 'الآن';
+      let statusHTML = '', actionBtn = '';
+      if (o.status === 'new') statusHTML = `<span class="status-badge status-new">قيد التحضير</span>`;
+      else if (o.status === 'way') { statusHTML = `<span class="status-badge status-way">في الطريق إليك</span>`; actionBtn = `<button class="btn-confirm-receive" onclick="confirmReceive('${o.id}')">✅ لقد استلمت طلبي</button>`; }
+      else if (o.status === 'done') { statusHTML = `<span class="status-badge status-done">تم التوصيل</span>`; actionBtn = o.rating ? `<div style="text-align:center; font-size: 16px; color: var(--accent); margin-top: 10px;">تقييمك: ${'★'.repeat(o.rating)}</div>` : `<button class="btn-rate" onclick="openRating('${o.id}')">⭐ تقييم الخدمة</button>`; }
+      const itemsHTML = o.items.map(i => `<div style="display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:3px;"><span>${i.name} ${i.isWeight ? `(بالميزان)` : (i.qty > 1 ? `(×${i.qty})` : '')}</span><span>${i.price * (i.isWeight ? 1 : i.qty)} دج</span></div>`).join('');
+      list.innerHTML += `<div class="archive-card"><div class="archive-header"><div style="font-weight:bold; font-size:14px;">${date}</div>${statusHTML}</div>${itemsHTML}<div style="display:flex; justify-content:space-between; margin-top:10px; font-weight:900; border-top:1px dashed var(--border); padding-top:10px;"><span>المجموع:</span><span style="color:var(--success);">${o.total} دج</span></div>${actionBtn}</div>`;
+    });
+  });
+}
+
+window.confirmReceive = async (id) => { if (!confirm("هل استلمت طلبك؟")) return; await updateDoc(doc(db, "delivery_orders", id), { status: "done" }); alert("✅ شكراً!"); };
+window.openRating = (orderId) => { currentRatingOrderId = orderId; selectedRating = 0; document.getElementById('ratingComment').value = ''; updateStarsUI(); document.getElementById('ratingModal').classList.add('show'); };
+window.closeRatingModal = () => document.getElementById('ratingModal').classList.remove('show');
+window.setRating = (val) => { selectedRating = val; updateStarsUI(); };
+function updateStarsUI() { document.querySelectorAll('.star').forEach((star, index) => star.classList.toggle('active', index < selectedRating)); }
+window.submitRating = async () => { if (selectedRating === 0) return alert("اختر النجوم أولاً"); const comment = document.getElementById('ratingComment').value.trim(); await updateDoc(doc(db, "delivery_orders", currentRatingOrderId), { rating: selectedRating, review: comment }); alert("✅ شكراً لتقييمك!"); closeRatingModal(); };
+</script>
+</body>
+</html>
