@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<title>تحميل تطبيق الغنجة - التوصيل</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#f3eedd;font-family:Tahoma,Arial,sans-serif;text-align:center;padding:24px 16px}
+h1{color:#e0b84c;font-size:1.5rem}.card{background:#1c1a14;border:2px solid #e0b84c;border-radius:16px;max-width:360px;margin:20px auto;padding:20px}
+#qr{display:inline-block;background:#fff;padding:12px;border-radius:8px}
+a.btn{display:block;background:#e0b84c;color:#000;font-weight:bold;text-decoration:none;padding:12px;border-radius:10px;margin-top:16px}
+</style></head><body>
+<h1>الغنجة - التوصيل</h1>
+<p>امسح الرمز بهاتفك لتحميل التطبيق</p>
+<div class="card"><div id="qr"></div>
+<a class="btn" id="dl" href="#">تحميل APK</a></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var U="https://github.com/lkingkimo41000/Elghanja-delivery/releases/latest/download/Elghanja-delivery.apk";
+document.getElementById("dl").href=U;
+new QRCode(document.getElementById("qr"),{text:U,width:220,height:220});
+</script></body></html>
